@@ -1,0 +1,8 @@
+SELECT
+    DATE_TRUNC('month', d.full_date) AS order_month,
+    COUNT(DISTINCT f.order_id) AS order_count,
+    SUM(f.quantity) AS units_sold,
+    ROUND(SUM(f.total_amount), 2) AS total_revenue
+FROM {{ ref('fact_order_detail') }} f
+JOIN {{ ref('dim_date') }} d ON d.date_id = f.date_id
+GROUP BY DATE_TRUNC('month', d.full_date)
